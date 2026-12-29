@@ -1,0 +1,6 @@
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
+WORKDIR /tests
+COPY tests/package*.json ./
+RUN npm ci
+COPY tests .
+CMD ["npx", "playwright", "test"]
