@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: tests}
+spec:
+  completions: 3
+  parallelism: 3
+  completionMode: Indexed
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: tests
+          image: taskboard-tests:1.0
+          env: [{name: BASE_URL, value: "http://taskboard-web:8000"}]
+          command: ["sh", "-c"]
+          args: ["npx playwright test --shard=$((JOB_COMPLETION_INDEX + 1))/3"]
+          volumeMounts: [{name: dshm, mountPath: /dev/shm}]
+      volumes: [{name: dshm, emptyDir: {medium: Memory}}]

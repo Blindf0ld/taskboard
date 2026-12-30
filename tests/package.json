@@ -1,6 +1,9 @@
 {
   "name": "taskboard-tests",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "playwright test"
   },
