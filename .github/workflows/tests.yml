@@ -3,8 +3,12 @@ on: [push, pull_request]
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
+      - name: Check that the password is set
+        run: test -n "$DB_PASSWORD" || { echo "DB_PASSWORD is empty"; exit 1; }
       - run: docker compose run --rm --build tests
       - if: failure()
         run: docker compose logs web db
